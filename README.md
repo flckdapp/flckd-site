@@ -27,11 +27,12 @@ bun run preview
 - `src/data/site.ts`: shared project links and app download CTA.
 - `src/styles/`: global tokens, homepage styling, information-page styling.
 - `src/layouts/SiteLayout.astro`: navigation, footer, page metadata.
-- `public/press/`: original PNGs and the fact sheet (source of truth for all site imagery; the ZIP is generated).
+- `public/press/`: original PNGs (source of truth for all site imagery; the fact sheet and the ZIP are generated).
+- `src/data/factSheet.ts`: the press fact sheet's text.
 - `public/downloads/compose.yml`: downloadable server configuration.
 - `PRODUCT.md` / `DESIGN.md`: content facts and visual direction.
 
-Design sources (Butterkit project, App Store exports, raw screenshots) live in the sibling `flckd-design` folder, not here. `public/press/` holds the original PNGs and is the source of truth for imagery; the WebP variants in `public/images/` and the press ZIP are generated from it on every `dev` and `build` by `scripts/prepare-assets.mjs`, and are not committed.
+Design sources (Butterkit project, App Store exports, raw screenshots) live in the sibling `flckd-design` folder, not here. `public/press/` holds the original PNGs and is the source of truth for imagery; the WebP variants in `public/images/`, the fact sheet and the press ZIP are generated on every `dev` and `build` by `scripts/prepare-assets.mjs`, and are not committed.
 
 ## Cloudflare Pages
 
@@ -52,13 +53,15 @@ The marketing site and `tiles.flckd.app` are independent deployments. This site 
 Copy `.env.example` to `.env` for local settings, or configure the same variables in Pages.
 
 - `SITE_URL`: canonical and social-sharing origin. The layout uses `https://flckd.app` if unset.
-- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the app CTA links to the TestFlight beta in `src/data/site.ts` and the copy says so.
+- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the buttons link to the TestFlight beta in `src/data/site.ts` and the copy says so. Setting it is the whole launch: the home page, the press page, the fact sheet and the press ZIP switch to App Store wording on the next build, with one line left inviting people to the TestFlight beta. The buttons are text; Apple's badge artwork is not used.
+
+To check launch mode before launch, build and run `qa:verify` with the same `PUBLIC_APP_STORE_URL` set; the checks follow the flag.
 
 There was no public press email in the source material, so contact links point to the Q&A category of GitHub Discussions on the app repo. Replace them with your preferred public address when ready. Do not publish private commit-author metadata as contact information.
 
 ## Update press assets
 
-Drop the new 1320 × 2868 PNG into `public/press/` (add a line to `scripts/prepare-assets.mjs` if it is a new image), update `flckd-fact-sheet.txt` if needed, and commit. The next build regenerates the WebP variants and the ZIP; `bun run assets:prepare` does the same on demand.
+Drop the new 1320 × 2868 PNG into `public/press/` (add a line to `scripts/prepare-assets.mjs` if it is a new image), update `src/data/factSheet.ts` if needed, and commit. The next build regenerates the WebP variants and the ZIP; `bun run assets:prepare` does the same on demand.
 
 Before publishing, confirm the store link (if available), public contact details and current product facts. Camera contributions are currently stored locally in the app, not synced to OpenStreetMap, so the site deliberately does not claim direct map submissions.
 

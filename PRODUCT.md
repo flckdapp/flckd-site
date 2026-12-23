@@ -10,7 +10,7 @@ You're Flocked is an iOS 26+ camera-awareness app for iPhone and iPad, with CarP
 ## Claims and voice
 Plain, direct sentences. First person for project decisions; no invented personal story, testimonials, usage numbers, press coverage, or launch dates. Explain ALPR on first use. Routing and proximity calculations are local; Apple map imagery, DeFlock and Overpass requests are not. Camera coverage is incomplete and routes cannot guarantee avoiding surveillance.
 
-Android is planned. Direct OpenStreetMap submission is not implemented despite an older README bullet. Do not advertise it. No verified store or TestFlight URL or public press email was supplied. Link to the actual iOS build instructions and public GitHub issues instead; a configurable store URL can replace that CTA when available.
+Android is planned. Direct OpenStreetMap submission is not implemented despite an older README bullet. Do not advertise it. The app is a public TestFlight beta until `PUBLIC_APP_STORE_URL` is set; from then on the site, fact sheet and press ZIP use App Store wording, with one secondary line for the TestFlight beta. Don't write beta or store wording that ignores that flag. No public press email was supplied; link to GitHub Discussions and Issues instead.
 
 ## Visitor outcomes
 - App visitor: understand cameras, local alerts and routing, then find the iOS source/download destination.
