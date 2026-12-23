@@ -1,6 +1,6 @@
 # You're Flocked
 
-You're Flocked is an iOS 17+ camera-awareness app; FLCKD is only the short name shown under the icon on the phone, so the site leads with the full name and introduces the shorthand once. This site introduces it to everyday visitors, explains independent tile hosting, and gives journalists factual copy and downloadable assets.
+You're Flocked is an iOS 26+ camera-awareness app for iPhone and iPad, with CarPlay; FLCKD is only the short name shown under the icon on the phone, so the site leads with the full name and introduces the shorthand once. This site introduces it to everyday visitors, explains independent tile hosting, and gives journalists factual copy and downloadable assets.
 
 ## Source of truth
 - App: `../flckd-app/README.md`, `PRIVACY.md`, and implemented Swift services. Repository: https://github.com/flckdapp/flckd.

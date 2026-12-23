@@ -8,11 +8,11 @@ Questions: https://github.com/flckdapp/flckd/discussions/categories/q-a
 Bug reports: https://github.com/flckdapp/flckd/issues
 
 SHORT DESCRIPTION
-You're Flocked is an iPhone app that shows nearby surveillance cameras, warns you as you approach, and plans routes that pass fewer of them, with spoken turn-by-turn directions along the way. Camera locations come from community-contributed map data. Route planning and guidance run on the phone.
+You're Flocked is an app for iPhone and iPad that shows nearby surveillance cameras, warns you as you approach, and plans routes that pass fewer of them, with spoken turn-by-turn directions along the way. Camera locations come from community-contributed map data. Route planning and guidance run on the phone.
 
 KEY FACTS
-- Appears as FLCKD on the iPhone home screen, where the full name does not fit.
-- iPhone, iOS 17 or later, currently a public beta installed through TestFlight. Android is planned, not currently available.
+- Appears as FLCKD on the home screen, where the full name does not fit.
+- iPhone and iPad, iOS 26 or later, with CarPlay support. Currently a public beta installed through TestFlight. Android is planned, not currently available.
 - Camera map, proximity alerts, configurable camera filters and alert distances.
 - On-device camera-avoidance routing using downloadable region packs.
 - On-device turn-by-turn guidance with voice directions, the next turn on the lock screen, spoken camera alerts, and reroutes that still avoid cameras.

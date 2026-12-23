@@ -112,5 +112,5 @@
   .faq-section h2 { font-size: 36px; }
   .get-section { padding-block: 56px; }
   .get-inner .actions { flex-direction: column; gap: 12px; }
-  .get-inner .button { width: min(100%, 280px); }
+  .get-inner .button { width: min(100%, 320px); }
 }

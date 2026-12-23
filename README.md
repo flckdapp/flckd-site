@@ -52,7 +52,7 @@ The marketing site and `tiles.flckd.app` are independent deployments. This site 
 Copy `.env.example` to `.env` for local settings, or configure the same variables in Pages.
 
 - `SITE_URL`: canonical and social-sharing origin. The layout uses `https://flckd.app` if unset.
-- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the iPhone CTA links to the TestFlight beta in `src/data/site.ts` and the copy says so.
+- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the app CTA links to the TestFlight beta in `src/data/site.ts` and the copy says so.
 
 There was no public press email in the source material, so contact links point to the Q&A category of GitHub Discussions on the app repo. Replace them with your preferred public address when ready. Do not publish private commit-author metadata as contact information.
 
