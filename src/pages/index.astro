@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 import Phone from '../components/Phone.astro';
 import Contours from '../components/Contours.astro';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
 import { site, appLink, appLinkLabel, isBeta } from '../data/site';
 import '../styles/home.css';
 ---
@@ -91,5 +92,5 @@ import '../styles/home.css';
     </div>
   </section>
 
-  <section class="get-section" id="get-flckd"><div class="wrap get-inner"><img src="/images/app-icon.webp" alt="The You’re Flocked app icon" width="80" height="80" /><h2>Go your own way.<br /><em>A little more informed.</em></h2><p>{isBeta ? 'You’re Flocked for iPhone and iPad is in public beta. Install it through TestFlight.' : 'You’re Flocked is available on the App Store for iPhone and iPad (iOS 26 or later).'}</p><div class="actions"><a class="button" href={appLink} target="_blank" rel="noopener">{appLinkLabel}<Icon name="external" /></a><a class="button secondary" href={site.github} target="_blank" rel="noopener"><Icon name="github" /> View on GitHub</a></div><p class="fine-print">{isBeta ? 'It’s a beta, so expect rough edges and the occasional change between builds. You’ll need Apple’s free TestFlight app and iOS 26 or later.' : <Fragment>Want new builds before they’re released? <a href={site.testflight} target="_blank" rel="noopener">Join the TestFlight beta.</a></Fragment>}<br />Prefer to build it yourself? <a href={site.build} target="_blank" rel="noopener">The source and instructions are on GitHub.</a></p></div></section>
+  <section class="get-section" id="get-flckd"><div class="wrap get-inner"><img src="/images/app-icon.webp" alt="The You’re Flocked app icon" width="80" height="80" /><h2>Go your own way.<br /><em>A little more informed.</em></h2><p>{isBeta ? 'You’re Flocked for iPhone and iPad is in public beta. Install it through TestFlight.' : 'You’re Flocked is available on the App Store for iPhone and iPad (iOS 26 or later).'}</p><div class="actions">{isBeta ? <a class="button" href={appLink} target="_blank" rel="noopener">{appLinkLabel}<Icon name="external" /></a> : <AppStoreBadge />}<a class="button secondary" href={site.github} target="_blank" rel="noopener"><Icon name="github" /> View on GitHub</a></div><p class="fine-print">{isBeta ? 'It’s a beta, so expect rough edges and the occasional change between builds. You’ll need Apple’s free TestFlight app and iOS 26 or later.' : <Fragment>Want new builds before they’re released? <a href={site.testflight} target="_blank" rel="noopener">Join the TestFlight beta.</a></Fragment>}<br />Prefer to build it yourself? <a href={site.build} target="_blank" rel="noopener">The source and instructions are on GitHub.</a></p></div></section>
 </SiteLayout>

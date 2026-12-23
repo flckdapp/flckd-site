@@ -4,7 +4,7 @@ import '@fontsource-variable/public-sans';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import { site, isBeta } from '../data/site';
 interface Props { readonly title?: string; readonly description?: string; }
 const { title = 'You’re Flocked · You’re being watched.', description = site.description } = Astro.props;
 const origin = Astro.site ?? new URL('https://flckd.app');
@@ -49,6 +49,7 @@ const links = [{ href: '/', path: '/', label: 'The app' }, { href: '/hosting/', 
       <div><a class="brand" href="/"><span>You’re Flocked<span class="brand-dot">.</span></span></a><p>A little more awareness. A little less being watched.</p></div>
       <nav aria-label="Footer navigation"><a href={site.github} target="_blank" rel="noopener">GitHub</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/hosting/">Self-hosting</a><a href="/press/">Press kit</a></nav>
       <div class="footer-bottom"><span>Independent and open source. Made with <Icon name="heart" /><span class="visually-hidden">love</span> in Oklahoma.</span><span>Inspired by <a href="https://deflock.me" target="_blank" rel="noopener">DeFlock</a>. Built on <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</span></div>
+      <small class="footer-credits">{isBeta ? 'Apple, CarPlay, iPad, iPadOS, iPhone and TestFlight' : 'Apple, the Apple logo, CarPlay, iPad, iPadOS, iPhone and TestFlight'} are trademarks of Apple Inc., registered in the U.S. and other countries. {!isBeta && 'App Store is a service mark of Apple Inc., registered in the U.S. and other countries. '}IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license.</small>
     </footer>
   </body>
 </html>

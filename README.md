@@ -53,11 +53,17 @@ The marketing site and `tiles.flckd.app` are independent deployments. This site 
 Copy `.env.example` to `.env` for local settings, or configure the same variables in Pages.
 
 - `SITE_URL`: canonical and social-sharing origin. The layout uses `https://flckd.app` if unset.
-- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the buttons link to the TestFlight beta in `src/data/site.ts` and the copy says so. Setting it is the whole launch: the home page, the press page, the fact sheet and the press ZIP switch to App Store wording on the next build, with one line left inviting people to the TestFlight beta. The buttons are text; Apple's badge artwork is not used.
+- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the buttons link to the TestFlight beta in `src/data/site.ts` and the copy says so. Setting it is the whole launch: the home page, the press page, the fact sheet and the press ZIP switch to App Store wording on the next build, with one line left inviting people to the TestFlight beta. The closing call to action then shows Apple's "Download on the App Store" badge, once, and the footer credit adds the Apple logo and App Store.
 
 To check launch mode before launch, build and run `qa:verify` with the same `PUBLIC_APP_STORE_URL` set; the checks follow the flag.
 
 There was no public press email in the source material, so contact links point to the Q&A category of GitHub Discussions on the app repo. Replace them with your preferred public address when ready. Do not publish private commit-author metadata as contact information.
+
+## App Store badge
+
+`public/images/app-store-badge-black-en-us.svg` is Apple's own artwork: the preferred black US-English "Download on the App Store" badge, committed unmodified. It is `black.svg` from the ZIP that Apple's App Store Marketing Tools serves at https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us/download, downloaded 2026-12-23 (sha256 `a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f`).
+
+Its use is governed by Apple's [Marketing Resources and Identity Guidelines](https://developer.apple.com/app-store/marketing/guidelines/), which the developer account holder accepted. In short: never redraw, recolour, crop, angle or animate it; one badge per page; at least 40 px tall with a quarter of its height clear on every side; keep the trademark credit in the footer. `src/components/AppStoreBadge.astro` applies the size and clear space, and `qa:verify` checks them.
 
 ## Update press assets
 

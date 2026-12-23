@@ -21,5 +21,5 @@ if (appStoreUrl && !/^https:\/\/apps\.apple\.com\//u.test(appStoreUrl)) {
 }
 
 export const appLink = appStoreUrl || site.testflight;
-export const appLinkLabel = appStoreUrl ? 'Download on the App Store' : 'Join the beta on TestFlight';
+export const appLinkLabel = appStoreUrl ? 'Get the app' : 'Join the beta on TestFlight';
 export const isBeta = !appStoreUrl;

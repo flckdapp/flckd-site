@@ -41,9 +41,23 @@ try {
   }
   await page.goto('http://localhost:4322/');
   if (storeUrl) {
-    const storeLinks = page.getByRole('link', { name: 'Download on the App Store' });
-    assert.equal(await storeLinks.count(), 2);
-    for (const link of await storeLinks.all()) assert.equal(await link.getAttribute('href'), storeUrl);
+    assert.equal(await page.getByRole('link', { name: 'Get the app' }).getAttribute('href'), storeUrl);
+    // Apple's badge: once per page, linked to the store, at least 40px tall, undistorted, a quarter of its height clear.
+    const badge = page.getByRole('link', { name: 'Download on the App Store' });
+    assert.equal(await badge.count(), 1);
+    assert.equal(await badge.getAttribute('href'), storeUrl);
+    const art = await badge.locator('img').evaluate(image => {
+      const box = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      const others = [...image.closest('.get-inner').querySelectorAll('h2, p, img, a:not(.store-badge)')].filter(element => element !== image).map(element => element.getBoundingClientRect());
+      const clear = Math.min(...others.map(other => Math.max(other.left - box.right, box.left - other.right, other.top - box.bottom, box.top - other.bottom)));
+      return { height: box.height, ratio: box.width / box.height, natural: image.naturalWidth / image.naturalHeight, clear, altered: style.transform !== 'none' || style.filter !== 'none' || style.opacity !== '1' };
+    });
+    assert.ok(art.height >= 40);
+    assert.ok(Math.abs(art.ratio - art.natural) < 0.02);
+    assert.ok(art.clear >= art.height / 4);
+    assert.equal(art.altered, false);
+    assert.equal(await page.getByText('the Apple logo').count(), 1);
     assert.equal(await page.getByRole('link', { name: 'Join the TestFlight beta.' }).getAttribute('href'), testflight);
     assert.equal(await page.getByText(/public beta|rough edges|Join the beta/).count(), 0);
   } else {
@@ -51,6 +65,7 @@ try {
     assert.equal(new URL(page.url()).hash, '#get-flckd');
     assert.equal(await page.getByRole('link', { name: 'Join the beta on TestFlight' }).getAttribute('href'), testflight);
     assert.equal(await page.getByText('App Store').count(), 0);
+    assert.equal(await page.locator('img[src*="app-store-badge"]').count(), 0);
   }
   for (const summary of await page.locator('.faq-list summary').all()) {
     await summary.click();
