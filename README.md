@@ -22,6 +22,7 @@ bun run preview
 - `src/pages/index.astro`: landing-page copy and sections.
 - `src/pages/hosting.astro`: approachable self-hosting guide.
 - `src/pages/privacy.astro`: plain-English privacy page; the app repo's `PRIVACY.md` stays the source of truth.
+- `src/pages/support.astro`: support page; sends people to GitHub Discussions and Issues, with a short FAQ. This is the App Store support URL.
 - `src/pages/press.astro`: press kit and downloads.
 - `src/data/site.ts`: shared project links and app download CTA.
 - `src/styles/`: global tokens, homepage styling, information-page styling.
