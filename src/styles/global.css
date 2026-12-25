@@ -58,6 +58,7 @@ p { margin: 0 0 24px; }
 .site-footer nav a { padding-block: 12px; font-size: 14px; text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 .footer-bottom { width: 100%; border-top: 1px solid var(--line); padding-top: 24px; display: flex; justify-content: space-between; gap: 24px; font-size: 11px; color: var(--muted); }
+.footer-credits { width: 100%; max-width: 110ch; margin-top: -16px; font-size: 11px; line-height: 1.6; color: var(--muted); }
 .footer-bottom svg { width: 12px; height: 12px; fill: currentColor; color: var(--accent-mid); vertical-align: -2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; left: 16px; top: -100px; z-index: 20; padding: 12px 24px; background: var(--ink); color: var(--paper); }

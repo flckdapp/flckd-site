@@ -7,9 +7,12 @@ export const site = {
   tiles: 'https://tiles.flckd.app',
   issues: 'https://github.com/flckdapp/flckd/issues',
   discussions: 'https://github.com/flckdapp/flckd/discussions/categories/q-a',
+  ideas: 'https://github.com/flckdapp/flckd/discussions/categories/ideas',
+  general: 'https://github.com/flckdapp/flckd/discussions/categories/general',
+  announcements: 'https://github.com/flckdapp/flckd/discussions/categories/announcements',
   build: 'https://github.com/flckdapp/flckd#building',
   testflight: 'https://testflight.apple.com/join/PmRqmMvb',
-  description: 'You’re being watched. You’re Flocked maps nearby cameras, gives you a heads-up, and plans routes past fewer of them. For iPhone, with privacy built in.',
+  description: 'You’re being watched. You’re Flocked maps nearby cameras, gives you a heads-up, and plans routes past fewer of them. For iPhone and iPad, with privacy built in.',
 } as const;
 
 const appStoreUrl = import.meta.env.PUBLIC_APP_STORE_URL;
@@ -18,5 +21,5 @@ if (appStoreUrl && !/^https:\/\/apps\.apple\.com\//u.test(appStoreUrl)) {
 }
 
 export const appLink = appStoreUrl || site.testflight;
-export const appLinkLabel = appStoreUrl ? 'Download for iPhone' : 'Join the beta on TestFlight';
+export const appLinkLabel = appStoreUrl ? 'Get the app' : 'Join the beta on TestFlight';
 export const isBeta = !appStoreUrl;

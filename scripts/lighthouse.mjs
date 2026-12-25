@@ -7,7 +7,7 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true, args:
 const scores = [];
 try {
   for (const preset of ['mobile', 'desktop']) {
-    for (const route of ['/', '/hosting/', '/privacy/', '/press/']) {
+    for (const route of ['/', '/hosting/', '/privacy/', '/support/', '/press/']) {
       const result = await lighthouse(`http://localhost:4322${route}`, {
         port: 9333,
         output: 'json',

@@ -2,6 +2,8 @@ import sharp from 'sharp';
 import { zipSync } from 'fflate';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+// Run with Bun: it imports TypeScript, and site.ts reads PUBLIC_APP_STORE_URL from import.meta.env.
+import { factSheet } from '../src/data/factSheet.ts';
 
 const press = fileURLToPath(new URL('../public/press/', import.meta.url));
 const images = fileURLToPath(new URL('../public/images/', import.meta.url));
@@ -18,6 +20,7 @@ for (const [source, name] of screenshots) {
 }
 await sharp(press + 'flckd-app-icon.png').resize({ width: 128 }).webp({ quality: 90 }).toFile(`${images}app-icon.webp`);
 
+writeFileSync(press + 'flckd-fact-sheet.txt', factSheet);
 const bundle = ['flckd-app-icon.png', ...screenshots.map(([source]) => source), 'flckd-fact-sheet.txt'];
 const entries = Object.fromEntries(bundle.map((file) => [file, readFileSync(press + file)]));
 writeFileSync(press + 'flckd-press-kit.zip', zipSync(entries, { level: 6 }));

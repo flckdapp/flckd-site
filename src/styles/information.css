@@ -49,20 +49,48 @@
 .press-context { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-bottom: 64px; }
 .press-context h3:first-child { margin-top: 0; }
 .press-context p { color: var(--muted); }
-.press-contact { padding: 48px; border-radius: 12px; background: var(--pale); margin-bottom: 48px; }
-.press-contact h2 { font-size: 36px; margin-bottom: 24px; }
-.press-contact p { max-width: 700px; color: var(--muted); }
+.press-contact, .support-close { padding: 48px; border-radius: 12px; background: var(--pale); margin-bottom: 48px; }
+.press-contact h2, .support-close h2 { font-size: 36px; margin-bottom: 24px; }
+.press-contact p, .support-close p { max-width: 700px; color: var(--muted); }
+.support-routes { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; padding-block: 48px; border-block: 1px solid var(--line); }
+.support-routes h2 { font-size: 36px; margin-bottom: 24px; }
+.support-routes p { margin: 0; color: var(--muted); }
+.route-list { list-style: none; margin: 0; padding: 0; }
+.route-list a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.route-list li:first-child a { padding-top: 0; }
+.route-list strong { display: block; font-size: 17px; font-weight: 600; }
+.route-list small { display: block; max-width: 46ch; font-size: 13px; color: var(--muted); }
+.route-where { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.route-where svg { width: 16px; height: 16px; }
+.route-list a:hover strong { color: var(--accent); }
+.route-list a:hover .route-where { color: var(--accent-deep); text-decoration: underline; }
+.support-routes .fine-print { margin-top: 16px; }
+.support-routes .fine-print a { text-decoration-color: var(--accent); }
+.keep-out { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-block: 32px; padding: 40px 48px; border-radius: 12px; background: var(--slate); color: var(--paper); }
+.keep-out h3 { margin: 0 0 20px; font-size: 24px; }
+.guide .keep-out ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.guide .keep-out li { display: flex; gap: 12px; margin: 0; font-size: 15px; line-height: 1.55; color: #dfdfd7; }
+.keep-out svg { width: 18px; height: 18px; margin-top: 3px; }
+.keep-out .avoid svg { color: #bfc2ba; }
+.keep-out .share svg { color: var(--accent-bright); }
+.questions h3 { margin-top: 48px; font-size: 24px; line-height: 1.2; scroll-margin-top: 8px; }
+.questions h2 + h3 { margin-top: 32px; }
 @media (max-width: 900px) {
   .document-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 32px; }
-  .hosting-overview, .press-summary, .press-context { gap: 32px; }
+  .hosting-overview, .press-summary, .press-context, .support-routes { gap: 32px; }
+  .keep-out { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px; }
   .hosting-flow { flex-direction: column; justify-content: center; }
   .hosting-flow svg { transform: rotate(90deg); }
   .screenshot-preview { padding: 24px 24px 0; height: 350px; }
   .fact-list > div { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 640px) {
-  .hosting-overview, .document-layout, .press-summary, .press-context { grid-template-columns: minmax(0, 1fr); }
-  .hosting-overview { padding-block: 32px; }
+  .hosting-overview, .document-layout, .press-summary, .press-context, .support-routes { grid-template-columns: minmax(0, 1fr); }
+  .hosting-overview, .support-routes { padding-block: 32px; }
+  .support-routes h2 { font-size: 32px; }
+  .route-list a { gap: 16px; }
+  .keep-out { padding: 32px 24px; }
+  .questions h3 { font-size: 22px; }
   .hosting-flow { flex-direction: row; font-size: 12px; gap: 8px; }
   .hosting-flow svg { transform: none; width: 16px; }
   .document-layout { padding-top: 32px; }
@@ -80,7 +108,7 @@
   .icon-download img { width: 72px; height: 72px; border-radius: 16px; }
   .icon-download h3 { font-size: 24px; }
   .icon-download .button { margin-left: 0; }
-  .press-contact { padding: 32px 24px; }
-  .press-contact h2 { font-size: 32px; }
-  .press-contact .button { font-size: 14px; }
+  .press-contact, .support-close { padding: 32px 24px; }
+  .press-contact h2, .support-close h2 { font-size: 32px; }
+  .press-contact .button, .support-close .button { font-size: 14px; }
 }

@@ -1,0 +1,12 @@
+---
+import { appLink } from '../data/site';
+// Apple's artwork, unmodified (see README). Apple's rules: at least 40px tall, a quarter of the
+// badge height kept clear on every side, never altered, angled or animated, one per layout.
+// The padding is that clear space, and the plain ground keeps the section's contour lines out of it.
+---
+<a class="store-badge" href={appLink} target="_blank" rel="noopener"><img src="/images/app-store-badge-black-en-us.svg" alt="Download on the App Store" width="120" height="40" /></a>
+<style>
+  .store-badge { --badge-height: 52px; display: inline-block; padding: calc(var(--badge-height) / 4); border-radius: 12px; background: var(--mint); line-height: 0; }
+  .store-badge img { width: auto; max-width: none; height: var(--badge-height); }
+  .store-badge:focus-visible { outline-offset: 0; }
+</style>

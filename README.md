@@ -22,15 +22,17 @@ bun run preview
 - `src/pages/index.astro`: landing-page copy and sections.
 - `src/pages/hosting.astro`: approachable self-hosting guide.
 - `src/pages/privacy.astro`: plain-English privacy page; the app repo's `PRIVACY.md` stays the source of truth.
+- `src/pages/support.astro`: support page; sends people to GitHub Discussions and Issues, with a short FAQ. This is the App Store support URL.
 - `src/pages/press.astro`: press kit and downloads.
 - `src/data/site.ts`: shared project links and app download CTA.
 - `src/styles/`: global tokens, homepage styling, information-page styling.
 - `src/layouts/SiteLayout.astro`: navigation, footer, page metadata.
-- `public/press/`: original PNGs and the fact sheet (source of truth for all site imagery; the ZIP is generated).
+- `public/press/`: original PNGs (source of truth for all site imagery; the fact sheet and the ZIP are generated).
+- `src/data/factSheet.ts`: the press fact sheet's text.
 - `public/downloads/compose.yml`: downloadable server configuration.
 - `PRODUCT.md` / `DESIGN.md`: content facts and visual direction.
 
-Design sources (Butterkit project, App Store exports, raw screenshots) live in the sibling `flckd-design` folder, not here. `public/press/` holds the original PNGs and is the source of truth for imagery; the WebP variants in `public/images/` and the press ZIP are generated from it on every `dev` and `build` by `scripts/prepare-assets.mjs`, and are not committed.
+Design sources (Butterkit project, App Store exports, raw screenshots) live in the sibling `flckd-design` folder, not here. `public/press/` holds the original PNGs and is the source of truth for imagery; the WebP variants in `public/images/`, the fact sheet and the press ZIP are generated on every `dev` and `build` by `scripts/prepare-assets.mjs`, and are not committed.
 
 ## Cloudflare Pages
 
@@ -51,13 +53,21 @@ The marketing site and `tiles.flckd.app` are independent deployments. This site 
 Copy `.env.example` to `.env` for local settings, or configure the same variables in Pages.
 
 - `SITE_URL`: canonical and social-sharing origin. The layout uses `https://flckd.app` if unset.
-- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the iPhone CTA links to the TestFlight beta in `src/data/site.ts` and the copy says so.
+- `PUBLIC_APP_STORE_URL`: optional `https://apps.apple.com/...` URL for when the app ships on the App Store. While it is empty the site is in beta mode: the buttons link to the TestFlight beta in `src/data/site.ts` and the copy says so. Setting it is the whole launch: the home page, the press page, the fact sheet and the press ZIP switch to App Store wording on the next build, with one line left inviting people to the TestFlight beta. The closing call to action then shows Apple's "Download on the App Store" badge, once, and the footer credit adds the Apple logo and App Store.
+
+To check launch mode before launch, build and run `qa:verify` with the same `PUBLIC_APP_STORE_URL` set; the checks follow the flag.
 
 There was no public press email in the source material, so contact links point to the Q&A category of GitHub Discussions on the app repo. Replace them with your preferred public address when ready. Do not publish private commit-author metadata as contact information.
 
+## App Store badge
+
+`public/images/app-store-badge-black-en-us.svg` is Apple's own artwork: the preferred black US-English "Download on the App Store" badge, committed unmodified. It is `black.svg` from the ZIP that Apple's App Store Marketing Tools serves at https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us/download, downloaded 2026-12-23 (sha256 `a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f`).
+
+Its use is governed by Apple's [Marketing Resources and Identity Guidelines](https://developer.apple.com/app-store/marketing/guidelines/), which the developer account holder accepted. In short: never redraw, recolour, crop, angle or animate it; one badge per page; at least 40 px tall with a quarter of its height clear on every side; keep the trademark credit in the footer. `src/components/AppStoreBadge.astro` applies the size and clear space, and `qa:verify` checks them.
+
 ## Update press assets
 
-Drop the new 1320 × 2868 PNG into `public/press/` (add a line to `scripts/prepare-assets.mjs` if it is a new image), update `flckd-fact-sheet.txt` if needed, and commit. The next build regenerates the WebP variants and the ZIP; `bun run assets:prepare` does the same on demand.
+Drop the new 1320 × 2868 PNG into `public/press/` (add a line to `scripts/prepare-assets.mjs` if it is a new image), update `src/data/factSheet.ts` if needed, and commit. The next build regenerates the WebP variants and the ZIP; `bun run assets:prepare` does the same on demand.
 
 Before publishing, confirm the store link (if available), public contact details and current product facts. Camera contributions are currently stored locally in the app, not synced to OpenStreetMap, so the site deliberately does not claim direct map submissions.
 
